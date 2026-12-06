@@ -1,0 +1,57 @@
+<Project>
+
+  <PropertyGroup>
+    <CfgcToolPath Condition="'$(CfgcToolPath)' == ''">$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)..\tools\Cfgc.Tool.dll'))</CfgcToolPath>
+    <!-- The dotnet CLI sets DOTNET_HOST_PATH; Visual Studio's MSBuild may not, so fall back to dotnet on the PATH. -->
+    <CfgcDotnetPath Condition="'$(CfgcDotnetPath)' == '' and '$(DOTNET_HOST_PATH)' != ''">$(DOTNET_HOST_PATH)</CfgcDotnetPath>
+    <CfgcDotnetPath Condition="'$(CfgcDotnetPath)' == ''">dotnet</CfgcDotnetPath>
+  </PropertyGroup>
+
+  <!-- Definition files and HTML reports are never copied to the build or publish output.
+       (The Web SDK makes every .json file Content, so both item types are updated.) -->
+  <ItemGroup Condition="'$(CfgcEnabled)' == 'true'">
+    <None Update="**\*.def.yaml;**\*.def.yml;**\*.def.json;**\*.config.html" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+    <Content Update="**\*.def.yaml;**\*.def.yml;**\*.def.json;**\*.config.html" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+  <!-- Compile every .def.* file in the project directory. -->
+  <Target Name="CfgcUpdate"
+          Condition="'$(CfgcEnabled)' == 'true' and '$(DesignTimeBuild)' != 'true' and '$(NoBuild)' != 'true'">
+    <PropertyGroup>
+      <_CfgcArguments>update --directory "$(MSBuildProjectDirectory)" --recursive</_CfgcArguments>
+      <_CfgcArguments Condition="'$(CfgcHtml)' != 'true'">$(_CfgcArguments) --no-html</_CfgcArguments>
+      <_CfgcArguments Condition="'$(CfgcUpdateArguments)' != ''">$(_CfgcArguments) $(CfgcUpdateArguments)</_CfgcArguments>
+    </PropertyGroup>
+
+    <Exec Command="&quot;$(CfgcDotnetPath)&quot; &quot;$(CfgcToolPath)&quot; $(_CfgcArguments)"
+          WorkingDirectory="$(MSBuildProjectDirectory)"
+          EchoOff="true"
+          IgnoreExitCode="true"
+          StandardOutputImportance="normal">
+      <Output TaskParameter="ExitCode" PropertyName="_CfgcExitCode" />
+    </Exec>
+
+    <!-- Exit code 1 means cfgc reported its errors in MSBuild format. Anything else (dotnet not found, a crash)
+         would otherwise go unnoticed. -->
+    <Error Condition="'$(_CfgcExitCode)' != '0' and '$(_CfgcExitCode)' != '1'"
+           Text="cfgc update failed with exit code $(_CfgcExitCode)." />
+  </Target>
+
+  <!-- Copy X.config.* (for every X.def.*) to the build and publish output. Runs before item target paths are
+       assigned, so it also works with 'dotnet publish no-build'. -->
+  <Target Name="CfgcAddOutputs"
+          BeforeTargets="AssignTargetPaths"
+          DependsOnTargets="CfgcUpdate"
+          Condition="'$(CfgcEnabled)' == 'true' and '$(CfgcCopyToOutput)' == 'true'">
+    <ItemGroup>
+      <_CfgcDefinition Include="**\*.def.yaml;**\*.def.yml;**\*.def.json" Exclude="bin\**;obj\**;$(DefaultItemExcludes)" />
+      <_CfgcOutput Include="%(_CfgcDefinition.RelativeDir)$([System.Text.RegularExpressions.Regex]::Replace('%(_CfgcDefinition.Filename)', '\.def$', '.config', System.Text.RegularExpressions.RegexOptions.IgnoreCase))%(_CfgcDefinition.Extension)" />
+      <_CfgcExistingOutput Include="@(_CfgcOutput)" Condition="Exists('%(FullPath)')" />
+
+      <None Remove="@(_CfgcExistingOutput)" />
+      <Content Remove="@(_CfgcExistingOutput)" />
+      <None Include="@(_CfgcExistingOutput)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
+</Project>

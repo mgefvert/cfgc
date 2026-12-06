@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - run: dotnet test --solution Cfgc.slnx -c Release
+
+  pack:
+    name: Pack
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Pack
+        shell: bash
+        run: |
+          VERSION=0.0.0-ci.${{ github.run_number }}
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then VERSION="${GITHUB_REF_NAME#v}"; fi
+          dotnet pack Cfgc.slnx -c Release -p:Version=$VERSION
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: artifacts/packages/*.nupkg
+
+  native:
+    name: Native (${{ matrix.rid }})
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { rid: win-x64, os: windows-latest }
+          - { rid: linux-x64, os: ubuntu-latest }
+          - { rid: linux-arm64, os: ubuntu-24.04-arm }
+          - { rid: osx-arm64, os: macos-latest }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish native binary
+        shell: bash
+        run: |
+          VERSION=0.0.0-ci.${{ github.run_number }}
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then VERSION="${GITHUB_REF_NAME#v}"; fi
+          dotnet publish src/Cfgc.Tool -c Release -f net10.0 -r ${{ matrix.rid }} -p:CfgcNative=true -p:Version=$VERSION -o artifacts/native/${{ matrix.rid }}
+      - name: Smoke test
+        shell: bash
+        run: artifacts/native/${{ matrix.rid }}/cfgc --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cfgc-${{ matrix.rid }}
+          path: |
+            artifacts/native/${{ matrix.rid }}/cfgc
+            artifacts/native/${{ matrix.rid }}/cfgc.exe
+
+  release:
+    name: Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [pack, native]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Push packages to nuget.org
+        run: dotnet nuget push "dist/packages/*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+      - name: Archive native binaries
+        run: |
+          cd dist
+          for dir in cfgc-*; do
+            if [ -f "$dir/cfgc.exe" ]; then (cd "$dir" && zip -q "../$dir.zip" cfgc.exe); else (cd "$dir" && chmod +x cfgc && tar -czf "../$dir.tar.gz" cfgc); fi
+          done
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes dist/*.zip dist/*.tar.gz

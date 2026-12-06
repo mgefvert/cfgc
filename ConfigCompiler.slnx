@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="cfgc/cfgc.csproj" />
-  <Project Path="ConfigCompiler/ConfigCompiler.csproj" />
-</Solution>

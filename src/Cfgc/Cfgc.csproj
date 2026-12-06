@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <RootNamespace>Cfgc</RootNamespace>
+    <PackageId>Cfgc</PackageId>
+    <Description>Compiled, environment-aware YAML/JSON configuration with lazy macro expansion, integrated with Microsoft.Extensions.Configuration.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Cfgc.Tests" />
+    <InternalsVisibleTo Include="Cfgc.Tool" />
+    <InternalsVisibleTo Include="cfgc" />
+  </ItemGroup>
+
+</Project>

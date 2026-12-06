@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Cfgc.Build is an MSBuild-only package. It contains:
+      build/Cfgc.Build.props, build/Cfgc.Build.targets   - the build integration
+      tools/                                             - the framework-dependent cfgc tool, run with 'dotnet'
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <PackageId>Cfgc.Build</PackageId>
+    <Description>Compiles cfgc .def.yaml/.def.json files on build, and copies the compiled .config.yaml/.config.json files to the output. No global tool install required.</Description>
+    <PackageTags>$(PackageTags);msbuild</PackageTags>
+
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <DevelopmentDependency>true</DevelopmentDependency>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- NU5100: dlls outside lib/ are intentional. NU5128: no lib/ folder is intentional. -->
+    <NoWarn>$(NoWarn);NU5100;NU5128</NoWarn>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);_CfgcPackTool</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Build order only; the tool is published into the package by _CfgcPackTool. -->
+    <ProjectReference Include="..\Cfgc.Tool\Cfgc.Tool.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <None Include="build\**" Pack="true" PackagePath="build\" />
+  </ItemGroup>
+
+  <Target Name="_CfgcPackTool">
+    <PropertyGroup>
+      <_CfgcToolPublishDir>$(MSBuildProjectDirectory)\$(IntermediateOutputPath)cfgc-tool\</_CfgcToolPublishDir>
+    </PropertyGroup>
+
+    <RemoveDir Directories="$(_CfgcToolPublishDir)" />
+    <MSBuild Projects="..\Cfgc.Tool\Cfgc.Tool.csproj"
+             Targets="Publish"
+             Properties="TargetFramework=net8.0;Configuration=$(Configuration);PublishDir=$(_CfgcToolPublishDir);UseAppHost=false;SelfContained=false" />
+
+    <ItemGroup>
+      <_CfgcToolFile Include="$(_CfgcToolPublishDir)**\*" Exclude="$(_CfgcToolPublishDir)**\*.pdb" />
+      <TfmSpecificPackageFile Include="@(_CfgcToolFile)" PackagePath="tools\" />
+    </ItemGroup>
+  </Target>
+
+</Project>

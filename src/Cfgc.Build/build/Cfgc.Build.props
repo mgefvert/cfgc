@@ -1,0 +1,15 @@
+<Project>
+
+  <!-- Settings. Override any of these in the project file. -->
+  <PropertyGroup>
+    <!-- Set to false to disable cfgc entirely. -->
+    <CfgcEnabled Condition="'$(CfgcEnabled)' == ''">true</CfgcEnabled>
+    <!-- Set to false to skip the .config.html report. -->
+    <CfgcHtml Condition="'$(CfgcHtml)' == ''">true</CfgcHtml>
+    <!-- Set to false to compile but not copy .config.* files to the output. -->
+    <CfgcCopyToOutput Condition="'$(CfgcCopyToOutput)' == ''">true</CfgcCopyToOutput>
+    <!-- Extra arguments for 'cfgc update', e.g. -v. -->
+    <CfgcUpdateArguments Condition="'$(CfgcUpdateArguments)' == ''"></CfgcUpdateArguments>
+  </PropertyGroup>
+
+</Project>
