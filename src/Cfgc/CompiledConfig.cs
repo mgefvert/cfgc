@@ -119,7 +119,7 @@ public sealed class CompiledConfig : ICompiledConfig
     /// </summary>
     /// <param name="appName">The application name.</param>
     /// <param name="exportSections">Sections to export, e.g. <c>AspNetCore</c> and <c>DotNet</c>.</param>
-    public static CompiledConfig Bootstrap(string appName, params string[] exportSections) =>
+    public static CompiledConfig Bootstrap(string appName, string[] exportSections) =>
         Bootstrap(appName, new CompiledConfigOptions(), exportSections);
 
     /// <inheritdoc cref="Bootstrap(string, string[])"/>

@@ -25,7 +25,7 @@ internal static class HtmlReport
         td.key { background: #f7f8f9; }
         td.key .parent { color: #999; }
         td.base { background: #fff; }
-        td.same { background: #f4f5f6; color: #a8adb1; }
+        td.same { background: #f0f0f6; color: #788db1; }
         td.diff { background: #fff; color: #000; }
         td.absent { background: #f4f5f6; color: #c5c9cc; text-align: center; }
         td.problem { background: #fde8e8; color: #a40000; }
@@ -85,7 +85,7 @@ internal static class HtmlReport
 
         html.Append("</tbody>\n</table>\n");
         html.Append("<div class=\"legend\"><span style=\"background:#fff\">differs from default</span>")
-            .Append("<span style=\"background:#f4f5f6;color:#a8adb1\">same as default</span>")
+            .Append("<span style=\"background:#f0f0f6;color:#788db1\">same as default</span>")
             .Append("<span style=\"background:#fde8e8;color:#a40000\">unresolved reference or error</span></div>\n");
         html.Append("</body>\n</html>\n");
         return html.ToString();
