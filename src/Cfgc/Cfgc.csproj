@@ -20,7 +20,6 @@
   <ItemGroup>
     <InternalsVisibleTo Include="Cfgc.Tests" />
     <InternalsVisibleTo Include="Cfgc.Tool" />
-    <InternalsVisibleTo Include="cfgc" />
   </ItemGroup>
 
 </Project>

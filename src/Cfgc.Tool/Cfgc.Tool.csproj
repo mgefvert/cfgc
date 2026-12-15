@@ -17,11 +17,11 @@
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
 
-  <!-- Native, self-contained binaries for release pipelines without an SDK:
+  <!-- Native, self-contained binaries for release pipelines without an SDK. The assembly keeps the name Cfgc.Tool
+       (an assembly named "cfgc" would be the same assembly identity as Cfgc.dll); rename the output to cfgc afterwards:
        dotnet publish src/Cfgc.Tool -f net10.0 -r linux-x64 -p:CfgcNative=true -->
   <PropertyGroup Condition="'$(CfgcNative)' == 'true'">
     <PackAsTool>false</PackAsTool>
-    <AssemblyName>cfgc</AssemblyName>
     <PublishAot>true</PublishAot>
     <StripSymbols>true</StripSymbols>
   </PropertyGroup>

@@ -73,6 +73,9 @@ jobs:
           VERSION=0.0.0-ci.${{ github.run_number }}
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then VERSION="${GITHUB_REF_NAME#v}"; fi
           dotnet publish src/Cfgc.Tool -c Release -f net10.0 -r ${{ matrix.rid }} -p:CfgcNative=true -p:Version=$VERSION -o artifacts/native/${{ matrix.rid }}
+          # The assembly is named Cfgc.Tool (not cfgc, which collides with Cfgc.dll); the shipped binary is cfgc.
+          cd artifacts/native/${{ matrix.rid }}
+          if [ -f Cfgc.Tool.exe ]; then mv Cfgc.Tool.exe cfgc.exe; else mv Cfgc.Tool cfgc; fi
       - name: Smoke test
         shell: bash
         run: artifacts/native/${{ matrix.rid }}/cfgc --version
