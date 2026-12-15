@@ -1,0 +1,50 @@
+﻿default:
+  db:
+    sqlite:       false
+    server:       localhost       # Main server
+    server_cfg:   $(db.server)    # Configuration lives on a separate server
+    server_fin:   $(db.server)    # So does Finance
+    server_web:   $(db.server)    # Web databases live in the DMZ
+    user:                         # Possible usename
+    password:                     # Possible password
+    trusted:      true            # Trusted connection
+    opt:          TrustServerCertificate=True
+  ConnectionStrings:
+    AccountingContext:    Server=$(db.server_fin); Integrated Security=$(db.trusted); $(db.opt); User=$(db.user); Password=$(db.password); Database=Accounting
+    AnalyticsContext:     Server=$(db.server_fin); Integrated Security=$(db.trusted); $(db.opt); User=$(db.user); Password=$(db.password); Database=Analytics
+    ConfigurationContext: Server=$(db.server_cfg); Integrated Security=$(db.trusted); $(db.opt); User=$(db.user); Password=$(db.password); Database=Configuration
+    EnrollmentContext:    Server=$(db.server);     Integrated Security=$(db.trusted); $(db.opt); User=$(db.user); Password=$(db.password); Database=Enrollment
+    HubContext:           Server=$(db.server);     Integrated Security=$(db.trusted); $(db.opt); User=$(db.user); Password=$(db.password); Database=Hub
+    IntegrationContext:   Server=$(db.server);     Integrated Security=$(db.trusted); $(db.opt); User=$(db.user); Password=$(db.password); Database=Integrations
+    OnlineContext:        Server=$(db.server_web); Integrated Security=$(db.trusted); $(db.opt); User=$(db.user); Password=$(db.password); Database=Online
+    ProviderContext:      Server=$(db.server);     Integrated Security=$(db.trusted); $(db.opt); User=$(db.user); Password=$(db.password); Database=Providers
+    ReferenceContext:     Server=$(db.server);     Integrated Security=$(db.trusted); $(db.opt); User=$(db.user); Password=$(db.password); Database=Reference
+    TestDataContext:      Server=$(db.server);     Integrated Security=$(db.trusted); $(db.opt); User=$(db.user); Password=$(db.password); Database=TestData
+    WebsiteContext:       Server=$(db.server_web); Integrated Security=$(db.trusted); $(db.opt); User=$(db.user); Password=$(db.password); Database=Website
+
+local:
+  db:
+    server:     localhost
+    user:       sa
+    password:   '12345'      # No one will be able to crack this, surely
+    trusted:    false        # Use user/pw for local access since we're running in docker
+
+uat:
+  db:
+    server:     SQLTEST\Default
+    server_cfg: SQLTEST\Config
+    server_fin: SQLTEST\Finance
+    server_web: SQLTEST\Web
+
+stage:
+  db:
+    server:     SQLSTAGE\Default
+    server_cfg: SQLSTAGE\Config
+    server_fin: SQLSTAGE\Finance
+    server_web: SQLSTAGE\Web
+
+prod:
+  db:
+    # Never, even accidentally, access PROD - should only be set by the release pipeline
+    # and locked down with `cfgc lock`!
+    server:     'invalid-set-by-pipeline'  

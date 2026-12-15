@@ -1,0 +1,20 @@
+default:
+  Logging:
+    DebugLogs:        $(debug)    # To enable, set DEBUG=1 in the environment
+    LogInfoToConsole: true
+    LogRoot:          "D:/Logs"
+    LogLevelOverride:
+      Microsoft:      Warning
+    Datadog:
+      ApiKey:         'invalid-set-by-pipeline'
+      Environment:    $(@env)
+
+local:
+
+uat:
+
+stage:
+
+prod:
+  Logging:
+    LogInfoToConsole: false       # Don't log to console in docker containers

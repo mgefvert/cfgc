@@ -1,0 +1,6 @@
+<Project>
+  <!-- The example does not use the repository's central package management. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+</Project>

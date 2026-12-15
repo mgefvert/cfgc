@@ -1,0 +1,2 @@
+# This file is necessary to identify the root of your repository, if there isn't a solution file.
+# It helps resolves global $/config/... paths for the configuration.

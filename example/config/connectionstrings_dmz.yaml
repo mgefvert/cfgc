@@ -1,0 +1,15 @@
+﻿# Use this file to override selected variables from connectionstrings.yaml with proper server names for the DMZ/envoy environment.
+
+stage:
+  db:
+    server:     envoy:25001
+    server_cfg: envoy:25002
+    server_fin: envoy:25003
+    server_web: envoy:25004
+
+prod:
+  db:
+    server:     envoy:26001
+    server_cfg: envoy:26002
+    server_fin: envoy:26003
+    server_web: envoy:26004

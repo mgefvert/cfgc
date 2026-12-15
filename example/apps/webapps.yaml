@@ -1,0 +1,64 @@
+include:
+  - $/config/core.yaml
+  - $/config/connectionstrings.yaml
+  - $/config/smtp.yaml
+
+default:
+  AllowedHosts:             '*'
+
+  CompanyInfo:
+    PhoneNumber:            '(213) 555-1200'
+    PhoneNumberInternal:    '(213) 555-9561'
+    
+  Features:
+    DisplayNetworks:        true
+    Healthz:
+      Verbose:              true
+    ProviderFilters:        true
+    UseContent:             false
+    
+  Email:
+    Mock:                   $(Smtp.Mock)
+    MockDirectory:          $(Smtp.MockDirectory)
+    Host:                   $(Smtp.Host)
+    Port:                   $(Smtp.Port)
+    UserName:               $(Smtp.UserName)
+    Password:               $(Smtp.Password)
+    EnableSsl:              $(Smtp.EnableSsl)
+    HomePageUrl:            $(Urls.PublicUrl)
+    EmailLogoPath:          /Content/img/logo.png
+    EmailTemplateDirectory: wwwroot/EmailTemplates
+    CssDirectory:           wwwroot/css
+    From:                   info@example.com
+    AskAQuestionEmail:      test@example.com
+    ContactEmail:           test@example.com
+    GetStartedEmail:        test@example.com
+    SubscribeEmail:         test@example.com
+    GenericEmailAddress:    no_reply@example.com
+
+  Urls:
+    Domain:                 local
+    CmsUrl:                 https://cms.$(Urls.Domain)
+    LoginUrl:               https://idp.$(Urls.Domain)
+    PortalUrl:              https://portal.$(Urls.Domain)
+    PublicUrl:              https://$(Urls.Domain)
+
+local:
+  Urls:
+    Domain:                 localhost
+    CmsUrl:                 https://localhost:8004
+    LoginUrl:               https://localhost:8001
+    PortalUrl:              https://localhost:8010
+    PublicUrl:              https://localhost:8000
+
+uat:
+  Urls:
+    Domain:                 uat.example.com
+
+stage:
+  Urls:
+    Domain:                 stage.example.com
+
+prod:
+  Urls:
+    Domain:                 example.com

@@ -1,0 +1,15 @@
+default:
+  Smtp:
+    Mock:          true
+    MockDirectory: 'D:/Logs/Emails'
+    Host:          'smtp.gmail.com'
+    Port:          587
+    UserName:      'test@example.com'
+    Password:      'testpassword'
+    EnableSsl:     true
+
+prod:
+  Smtp:
+    Mock:          false
+    UserName:      'invalid-set-by-pipeline'
+    Password:      'invalid-set-by-pipeline'

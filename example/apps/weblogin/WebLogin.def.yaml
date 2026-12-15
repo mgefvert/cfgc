@@ -1,0 +1,5 @@
+include:
+  - ../webapps.yaml                         # Common definitions for all web apps
+  - $/config/connectionstrings_dmz.yaml     # Since we run this in docker, override it with envoy
+
+default:

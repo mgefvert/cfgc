@@ -1,0 +1,3 @@
+<Project>
+  <!-- The example behaves like a standalone consumer: do not inherit the repository's build settings. -->
+</Project>
