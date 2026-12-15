@@ -1,8 +1,8 @@
 using System.Net;
 using System.Text;
-using Cfgc.Operations;
+using Gefvert.Cfgc.Operations;
 
-namespace Cfgc.Writers;
+namespace Gefvert.Cfgc.Writers;
 
 /// <summary>
 /// Generates the <c>.config.html</c> report: environments as columns, keys as rows, grouped by section.

@@ -1,6 +1,6 @@
-using Cfgc.Diagnostics;
+using Gefvert.Cfgc.Diagnostics;
 
-namespace Cfgc.Model;
+namespace Gefvert.Cfgc.Model;
 
 /// <summary>A node in a configuration tree: a value, a section or a list.</summary>
 internal abstract class ConfigNode

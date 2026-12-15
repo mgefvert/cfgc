@@ -1,4 +1,4 @@
-namespace Cfgc.Diagnostics;
+namespace Gefvert.Cfgc.Diagnostics;
 
 /// <summary>Collects diagnostics, optionally forwarding each one as it is reported.</summary>
 internal sealed class DiagnosticBag(Action<Diagnostic>? onReport = null)

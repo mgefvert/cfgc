@@ -1,4 +1,4 @@
-namespace Cfgc.Diagnostics;
+namespace Gefvert.Cfgc.Diagnostics;
 
 /// <summary>A position in a source file. Line and column are 1-based; 0 means unknown.</summary>
 public readonly record struct SourceLocation(string File, int Line = 0, int Column = 0)

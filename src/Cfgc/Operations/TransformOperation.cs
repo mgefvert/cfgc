@@ -1,9 +1,9 @@
 using System.Text;
-using Cfgc.Diagnostics;
-using Cfgc.Macros;
-using Cfgc.Parsing;
+using Gefvert.Cfgc.Diagnostics;
+using Gefvert.Cfgc.Macros;
+using Gefvert.Cfgc.Parsing;
 
-namespace Cfgc.Operations;
+namespace Gefvert.Cfgc.Operations;
 
 /// <summary>Options for <see cref="TransformOperation"/>.</summary>
 internal sealed record TransformOptions(

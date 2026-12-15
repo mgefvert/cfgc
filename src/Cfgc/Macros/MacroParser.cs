@@ -1,4 +1,4 @@
-namespace Cfgc.Macros;
+namespace Gefvert.Cfgc.Macros;
 
 /// <summary>
 /// The delimiters of a macro. The escape sequence is the first character of <see cref="Start"/> followed by

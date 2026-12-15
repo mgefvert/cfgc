@@ -25,7 +25,7 @@
 
     <!-- 'dotnet missing.dll' exits with code 1, which would otherwise be mistaken for "cfgc reported errors". -->
     <Error Condition="!Exists('$(CfgcToolPath)')"
-           Text="cfgc tool not found: $(CfgcToolPath). Check the CfgcToolPath property, or reinstall the Cfgc.Build package." />
+           Text="cfgc tool not found: $(CfgcToolPath). Check the CfgcToolPath property, or reinstall the Gefvert.Cfgc.Build package." />
 
     <Exec Command="&quot;$(CfgcDotnetPath)&quot; &quot;$(CfgcToolPath)&quot; $(_CfgcArguments)"
           WorkingDirectory="$(MSBuildProjectDirectory)"

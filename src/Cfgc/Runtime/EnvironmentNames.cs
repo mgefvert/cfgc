@@ -1,4 +1,4 @@
-namespace Cfgc.Runtime;
+namespace Gefvert.Cfgc.Runtime;
 
 /// <summary>Naming of the process environment variables cfgc reads and writes.</summary>
 internal static class EnvironmentNames

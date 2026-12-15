@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 
-namespace Cfgc.Model;
+namespace Gefvert.Cfgc.Model;
 
 /// <summary>
 /// An insertion-ordered, case-insensitive map. The casing of the first inserted key is preserved.

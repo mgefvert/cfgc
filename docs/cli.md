@@ -6,7 +6,7 @@ The recommended setup is a **local tool**, pinned per repository:
 
 ```shell
 dotnet new tool-manifest          # once per repository, creates .config/dotnet-tools.json
-dotnet tool install Cfgc.Tool
+dotnet tool install Gefvert.Cfgc.Tool
 ```
 
 Commit `.config/dotnet-tools.json`. After that, every developer and CI agent runs:
@@ -18,8 +18,8 @@ dotnet cfgc update --recursive
 
 Other options:
 
-- Global install: `dotnet tool install --global Cfgc.Tool`, then run `cfgc`.
-- One-off run (.NET 10 and later): `dnx Cfgc.Tool update`.
+- Global install: `dotnet tool install --global Gefvert.Cfgc.Tool`, then run `cfgc`.
+- One-off run (.NET 10 and later): `dnx Gefvert.Cfgc.Tool update`.
 - **Native binaries** for machines without the .NET SDK, such as release agents, are attached to each GitHub
   release: `cfgc-win-x64.zip`, `cfgc-linux-x64.tar.gz`, `cfgc-linux-arm64.tar.gz` and `cfgc-osx-arm64.tar.gz`.
 

@@ -1,11 +1,11 @@
 using System.Collections.Concurrent;
 using System.Text;
-using Cfgc.Compilation;
-using Cfgc.Diagnostics;
-using Cfgc.Model;
-using Cfgc.Runtime;
+using Gefvert.Cfgc.Compilation;
+using Gefvert.Cfgc.Diagnostics;
+using Gefvert.Cfgc.Model;
+using Gefvert.Cfgc.Runtime;
 
-namespace Cfgc.Macros;
+namespace Gefvert.Cfgc.Macros;
 
 /// <summary>A reference that could not be resolved during expansion.</summary>
 /// <param name="Environment">The environment the reference was evaluated in.</param>

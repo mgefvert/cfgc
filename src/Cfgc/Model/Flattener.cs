@@ -1,4 +1,4 @@
-namespace Cfgc.Model;
+namespace Gefvert.Cfgc.Model;
 
 /// <summary>A leaf value with its full <c>IConfiguration</c> key (e.g. <c>ConnectionStrings:Main</c>, <c>Hosts:0</c>).</summary>
 internal readonly record struct FlatEntry(string Key, ConfigValue Value);

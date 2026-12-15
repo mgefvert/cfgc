@@ -1,9 +1,9 @@
-using Cfgc.Compilation;
-using Cfgc.Diagnostics;
-using Cfgc.Macros;
-using Cfgc.Model;
+using Gefvert.Cfgc.Compilation;
+using Gefvert.Cfgc.Diagnostics;
+using Gefvert.Cfgc.Macros;
+using Gefvert.Cfgc.Model;
 
-namespace Cfgc.Tests;
+namespace Gefvert.Cfgc.Tests;
 
 [TestClass]
 public sealed class CompilerTests

@@ -1,4 +1,4 @@
-namespace Cfgc.Parsing;
+namespace Gefvert.Cfgc.Parsing;
 
 /// <summary>The file format of a configuration file.</summary>
 internal enum ConfigFormat

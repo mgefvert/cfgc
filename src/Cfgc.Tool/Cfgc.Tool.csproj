@@ -5,8 +5,8 @@
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <!-- Not "cfgc": that would collide with Cfgc.dll on case-insensitive file systems. -->
     <AssemblyName>Cfgc.Tool</AssemblyName>
-    <RootNamespace>Cfgc.Tool</RootNamespace>
-    <PackageId>Cfgc.Tool</PackageId>
+    <RootNamespace>Gefvert.Cfgc.Tool</RootNamespace>
+    <PackageId>Gefvert.Cfgc.Tool</PackageId>
     <Description>The cfgc command line tool: compiles, locks and applies environment-aware YAML/JSON configuration.</Description>
 
     <PackAsTool>true</PackAsTool>

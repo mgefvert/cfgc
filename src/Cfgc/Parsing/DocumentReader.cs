@@ -1,7 +1,7 @@
-using Cfgc.Diagnostics;
-using Cfgc.Model;
+using Gefvert.Cfgc.Diagnostics;
+using Gefvert.Cfgc.Model;
 
-namespace Cfgc.Parsing;
+namespace Gefvert.Cfgc.Parsing;
 
 /// <summary>What kind of file is being read.</summary>
 internal enum DocumentKind

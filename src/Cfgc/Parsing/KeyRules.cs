@@ -1,6 +1,6 @@
-using Cfgc.Diagnostics;
+using Gefvert.Cfgc.Diagnostics;
 
-namespace Cfgc.Parsing;
+namespace Gefvert.Cfgc.Parsing;
 
 /// <summary>Rules for key and environment names.</summary>
 internal static class KeyRules

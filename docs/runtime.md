@@ -144,7 +144,7 @@ prod:
 ```
 
 ```csharp
-using Cfgc;
+using Gefvert.Cfgc;
 
 CompiledConfig.Bootstrap("MyApp", "AspNetCore", "DotNet");   // before CreateBuilder
 

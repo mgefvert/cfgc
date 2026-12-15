@@ -60,9 +60,9 @@ var connectionString = builder.Configuration.GetConnectionString("Main");
 
 | Package | Use it for |
 |---|---|
-| [`Cfgc`](https://www.nuget.org/packages/Cfgc) | Reading compiled configuration in your application. |
-| [`Cfgc.Build`](https://www.nuget.org/packages/Cfgc.Build) | Compiling `.def.*` files on build and copying the output. No tool install needed. |
-| [`Cfgc.Tool`](https://www.nuget.org/packages/Cfgc.Tool) | The `cfgc` command line tool (`update`, `lock`, `transform`). |
+| [`Gefvert.Cfgc`](https://www.nuget.org/packages/Gefvert.Cfgc) | Reading compiled configuration in your application. |
+| [`Gefvert.Cfgc.Build`](https://www.nuget.org/packages/Gefvert.Cfgc.Build) | Compiling `.def.*` files on build and copying the output. No tool install needed. |
+| [`Gefvert.Cfgc.Tool`](https://www.nuget.org/packages/Gefvert.Cfgc.Tool) | The `cfgc` command line tool (`update`, `lock`, `transform`). |
 
 Native `cfgc` binaries for release pipelines without the .NET SDK are attached to each
 [GitHub release](../../releases).
@@ -72,8 +72,8 @@ Native `cfgc` binaries for release pipelines without the .NET SDK are attached t
 1. Add the packages:
 
    ```shell
-   dotnet add package Cfgc
-   dotnet add package Cfgc.Build
+   dotnet add package Gefvert.Cfgc
+   dotnet add package Gefvert.Cfgc.Build
    ```
 
 2. Create `MyApp.def.yaml` next to the project file, like the example above.
@@ -81,7 +81,7 @@ Native `cfgc` binaries for release pipelines without the .NET SDK are attached t
 3. Load it at startup:
 
    ```csharp
-   using Cfgc;
+   using Gefvert.Cfgc;
 
    // Optional: export AspNetCore:Environment as ASPNETCORE_ENVIRONMENT before the host starts.
    CompiledConfig.Bootstrap("MyApp", "AspNetCore");
@@ -100,7 +100,7 @@ Native `cfgc` binaries for release pipelines without the .NET SDK are attached t
 - [Configuration files](docs/configuration-files.md): environments, merging, includes and file formats.
 - [Macros](docs/macros.md): references, special macros and escaping.
 - [Using cfgc in an application](docs/runtime.md): `IConfiguration`, `ICompiledConfig`, overrides and `Bootstrap`.
-- [Build integration](docs/build-integration.md): the `Cfgc.Build` package.
+- [Build integration](docs/build-integration.md): the `Gefvert.Cfgc.Build` package.
 - [The cfgc tool](docs/cli.md): `update`, `lock`, `transform` and diagnostics.
 - [Deployment](docs/deployment.md): locking configuration in a release pipeline.
 

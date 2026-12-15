@@ -1,7 +1,7 @@
-using Cfgc.Model;
-using Cfgc.Parsing;
+using Gefvert.Cfgc.Model;
+using Gefvert.Cfgc.Parsing;
 
-namespace Cfgc.Tests;
+namespace Gefvert.Cfgc.Tests;
 
 [TestClass]
 public sealed class ReaderTests

@@ -1,6 +1,6 @@
-using Cfgc.Operations;
+using Gefvert.Cfgc.Operations;
 
-namespace Cfgc.Tests;
+namespace Gefvert.Cfgc.Tests;
 
 [TestClass]
 public sealed class OperationTests

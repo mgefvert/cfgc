@@ -1,6 +1,6 @@
-using Cfgc.Macros;
+using Gefvert.Cfgc.Macros;
 
-namespace Cfgc.Tests;
+namespace Gefvert.Cfgc.Tests;
 
 [TestClass]
 public sealed class EvaluatorTests

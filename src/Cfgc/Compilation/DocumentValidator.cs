@@ -1,8 +1,8 @@
-using Cfgc.Diagnostics;
-using Cfgc.Model;
-using Cfgc.Runtime;
+using Gefvert.Cfgc.Diagnostics;
+using Gefvert.Cfgc.Model;
+using Gefvert.Cfgc.Runtime;
 
-namespace Cfgc.Compilation;
+namespace Gefvert.Cfgc.Compilation;
 
 /// <summary>Structural checks on a compiled document.</summary>
 internal static class DocumentValidator

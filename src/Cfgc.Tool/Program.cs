@@ -1,8 +1,8 @@
 using System.CommandLine;
-using Cfgc.Diagnostics;
-using Cfgc.Operations;
+using Gefvert.Cfgc.Diagnostics;
+using Gefvert.Cfgc.Operations;
 
-namespace Cfgc.Tool;
+namespace Gefvert.Cfgc.Tool;
 
 internal static class Program
 {
@@ -13,7 +13,7 @@ internal static class Program
         {
             // Report argument errors in MSBuild format too, so they are visible when run from a build.
             foreach (var error in result.Errors)
-                Console.Error.WriteLine(new Diagnostic(DiagnosticSeverity.Error, "CFGC4003", error.Message).ToString());
+                Console.Error.WriteLine((string?)new Diagnostic(DiagnosticSeverity.Error, "CFGC4003", error.Message).ToString());
             Console.Error.WriteLine("Run 'cfgc --help' for usage.");
             return 1;
         }
@@ -123,7 +123,7 @@ internal static class Program
         var log = new OperationLog(
             Console.Out.WriteLine,
             verbose ? Console.Out.WriteLine : null,
-            diagnostic => Console.Error.WriteLine(diagnostic.ToString()));
+            diagnostic => Console.Error.WriteLine((string?)diagnostic.ToString()));
 
         try
         {
@@ -136,7 +136,7 @@ internal static class Program
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Console.Error.WriteLine(new Diagnostic(DiagnosticSeverity.Error, "CFGC4002", ex.Message).ToString());
+            Console.Error.WriteLine((string?)new Diagnostic(DiagnosticSeverity.Error, "CFGC4002", ex.Message).ToString());
             return 1;
         }
     }

@@ -1,10 +1,10 @@
 using System.Text.RegularExpressions;
-using Cfgc.Diagnostics;
-using Cfgc.Model;
+using Gefvert.Cfgc.Diagnostics;
+using Gefvert.Cfgc.Model;
 using YamlDotNet.Core;
 using YamlDotNet.Core.Events;
 
-namespace Cfgc.Parsing;
+namespace Gefvert.Cfgc.Parsing;
 
 /// <summary>
 /// Reads YAML into a <see cref="ConfigNode"/> tree using YamlDotNet's event parser. Values are never

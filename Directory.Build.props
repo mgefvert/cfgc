@@ -8,8 +8,8 @@
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
 
     <Version>0.1.0</Version>
-    <Authors>mgefvert</Authors>
-    <Copyright>Copyright (c) 2026 mgefvert</Copyright>
+    <Authors>Mats Gefvert</Authors>
+    <Copyright>Copyright (c) 2026 Mats Gefvert</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>configuration;yaml;json;environments;iconfiguration</PackageTags>

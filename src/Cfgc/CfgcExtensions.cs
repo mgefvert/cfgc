@@ -1,4 +1,4 @@
-using Cfgc;
+using Gefvert.Cfgc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -15,7 +15,8 @@ namespace Microsoft.Extensions.Configuration
         /// <see cref="CompiledConfig.Bootstrap(string, string[])"/> was called for the same application, that
         /// configuration is reused.
         /// </summary>
-        public static IConfigurationBuilder AddCfgc(this IConfigurationBuilder builder, string appName, CompiledConfigOptions? options = null) =>
+        public static IConfigurationBuilder AddCfgc(this IConfigurationBuilder builder, string appName,
+            CompiledConfigOptions? options = null) =>
             builder.AddCfgc(CfgcServiceCollectionExtensions.LoadOrReuse(appName, options));
 
         /// <summary>Adds an already loaded configuration.</summary>

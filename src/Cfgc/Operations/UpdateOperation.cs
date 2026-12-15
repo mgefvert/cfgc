@@ -1,11 +1,11 @@
-using Cfgc.Compilation;
-using Cfgc.Diagnostics;
-using Cfgc.Macros;
-using Cfgc.Model;
-using Cfgc.Parsing;
-using Cfgc.Writers;
+using Gefvert.Cfgc.Compilation;
+using Gefvert.Cfgc.Diagnostics;
+using Gefvert.Cfgc.Macros;
+using Gefvert.Cfgc.Model;
+using Gefvert.Cfgc.Parsing;
+using Gefvert.Cfgc.Writers;
 
-namespace Cfgc.Operations;
+namespace Gefvert.Cfgc.Operations;
 
 /// <summary>Options for <see cref="UpdateOperation"/>.</summary>
 internal sealed record UpdateOptions(string Directory, bool Recursive = false, bool Html = true);

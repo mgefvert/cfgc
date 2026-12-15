@@ -3,7 +3,7 @@
   <PropertyGroup>
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <IsPackable>false</IsPackable>
-    <RootNamespace>Cfgc.Tests</RootNamespace>
+    <RootNamespace>Gefvert.Cfgc.Tests</RootNamespace>
     <!-- Test methods don't need XML docs. -->
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>

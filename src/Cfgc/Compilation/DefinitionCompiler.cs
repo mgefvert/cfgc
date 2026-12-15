@@ -1,8 +1,8 @@
-using Cfgc.Diagnostics;
-using Cfgc.Model;
-using Cfgc.Parsing;
+using Gefvert.Cfgc.Diagnostics;
+using Gefvert.Cfgc.Model;
+using Gefvert.Cfgc.Parsing;
 
-namespace Cfgc.Compilation;
+namespace Gefvert.Cfgc.Compilation;
 
 /// <summary>The result of compiling a definition file.</summary>
 /// <param name="Document">The merged document, with all includes applied and no include directives left.</param>

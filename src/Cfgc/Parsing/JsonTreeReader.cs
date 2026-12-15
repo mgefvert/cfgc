@@ -1,9 +1,9 @@
 using System.Text;
 using System.Text.Json;
-using Cfgc.Diagnostics;
-using Cfgc.Model;
+using Gefvert.Cfgc.Diagnostics;
+using Gefvert.Cfgc.Model;
 
-namespace Cfgc.Parsing;
+namespace Gefvert.Cfgc.Parsing;
 
 /// <summary>
 /// Reads JSON into a <see cref="ConfigNode"/> tree. Comments and trailing commas are allowed.

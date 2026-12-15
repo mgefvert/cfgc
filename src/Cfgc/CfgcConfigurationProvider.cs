@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Configuration;
 
-namespace Cfgc;
+namespace Gefvert.Cfgc;
 
 /// <summary>Adds a <see cref="CompiledConfig"/> to an <see cref="IConfigurationBuilder"/>.</summary>
 public sealed class CfgcConfigurationSource(CompiledConfig config) : IConfigurationSource

@@ -1,12 +1,12 @@
 using System.Diagnostics.CodeAnalysis;
-using Cfgc.Diagnostics;
-using Cfgc.Macros;
-using Cfgc.Model;
-using Cfgc.Parsing;
-using Cfgc.Runtime;
+using Gefvert.Cfgc.Diagnostics;
+using Gefvert.Cfgc.Macros;
+using Gefvert.Cfgc.Model;
+using Gefvert.Cfgc.Parsing;
+using Gefvert.Cfgc.Runtime;
 using Microsoft.Extensions.Configuration;
 
-namespace Cfgc;
+namespace Gefvert.Cfgc;
 
 /// <summary>Options for loading a <see cref="CompiledConfig"/>.</summary>
 public sealed class CompiledConfigOptions

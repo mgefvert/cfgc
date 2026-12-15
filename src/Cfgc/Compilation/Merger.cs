@@ -1,7 +1,7 @@
-using Cfgc.Diagnostics;
-using Cfgc.Model;
+using Gefvert.Cfgc.Diagnostics;
+using Gefvert.Cfgc.Model;
 
-namespace Cfgc.Compilation;
+namespace Gefvert.Cfgc.Compilation;
 
 /// <summary>
 /// Merges configuration trees. Sections merge key by key; values and lists are replaced as a whole.

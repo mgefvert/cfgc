@@ -2,7 +2,7 @@
 
 A typical setup:
 
-1. **Build**: `Cfgc.Build` compiles `MyApp.def.yaml` into `MyApp.config.yaml`, which goes into the build and publish
+1. **Build**: `Gefvert.Cfgc.Build` compiles `MyApp.def.yaml` into `MyApp.config.yaml`, which goes into the build and publish
    output. It contains every environment, with macros unevaluated.
 2. **Release**: the pipeline sets secrets as `CFGC_` variables and locks the published configuration to the target
    environment.
@@ -31,7 +31,7 @@ environment instead. Locking has two advantages:
   developer machine can't connect to production.
 - Test environment credentials in the definition file are a judgment call. They end up in the compiled file and in
   the HTML report.
-- Never deploy or commit `.config.html`. `Cfgc.Build` keeps it out of the build and publish output, but you still need
+- Never deploy or commit `.config.html`. `Gefvert.Cfgc.Build` keeps it out of the build and publish output, but you still need
   to add it to `.gitignore` yourself.
 
 ## Front-end files

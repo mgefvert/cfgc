@@ -1,6 +1,6 @@
-using Cfgc.Diagnostics;
+using Gefvert.Cfgc.Diagnostics;
 
-namespace Cfgc.Operations;
+namespace Gefvert.Cfgc.Operations;
 
 /// <summary>Where operations report progress and diagnostics.</summary>
 internal sealed class OperationLog(Action<string> info, Action<string>? verbose, Action<Diagnostic> diagnostic)

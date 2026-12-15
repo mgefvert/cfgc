@@ -1,10 +1,10 @@
-using Cfgc.Diagnostics;
-using Cfgc.Macros;
-using Cfgc.Model;
-using Cfgc.Operations;
-using Cfgc.Parsing;
+using Gefvert.Cfgc.Diagnostics;
+using Gefvert.Cfgc.Macros;
+using Gefvert.Cfgc.Model;
+using Gefvert.Cfgc.Operations;
+using Gefvert.Cfgc.Parsing;
 
-namespace Cfgc.Tests;
+namespace Gefvert.Cfgc.Tests;
 
 /// <summary>A temporary directory with helpers to create files. Deleted on dispose.</summary>
 internal sealed class TempDir : IDisposable

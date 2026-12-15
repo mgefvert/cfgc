@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
-    <RootNamespace>Cfgc</RootNamespace>
-    <PackageId>Cfgc</PackageId>
+    <RootNamespace>Gefvert.Cfgc</RootNamespace>
+    <PackageId>Gefvert.Cfgc</PackageId>
     <Description>Compiled, environment-aware YAML/JSON configuration with lazy macro expansion, integrated with Microsoft.Extensions.Configuration.</Description>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IsAotCompatible>true</IsAotCompatible>

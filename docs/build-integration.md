@@ -1,11 +1,11 @@
 # Build integration
 
-The `Cfgc.Build` package compiles definition files as part of every build:
+The `Gefvert.Cfgc.Build` package compiles definition files as part of every build:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Cfgc" Version="x.y.z" />
-  <PackageReference Include="Cfgc.Build" Version="x.y.z" PrivateAssets="all" />
+  <PackageReference Include="Gefvert.Cfgc" Version="x.y.z" />
+  <PackageReference Include="Gefvert.Cfgc.Build" Version="x.y.z" PrivateAssets="all" />
 </ItemGroup>
 ```
 
@@ -50,7 +50,7 @@ For example, to skip the report on CI:
 
 ## Without the package
 
-If you'd rather not use `Cfgc.Build`, run the tool yourself before building, and copy the output in the project file:
+If you'd rather not use `Gefvert.Cfgc.Build`, run the tool yourself before building, and copy the output in the project file:
 
 ```shell
 dotnet tool restore

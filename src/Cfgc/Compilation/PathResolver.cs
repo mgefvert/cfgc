@@ -1,4 +1,4 @@
-namespace Cfgc.Compilation;
+namespace Gefvert.Cfgc.Compilation;
 
 /// <summary>
 /// Resolves relative paths case-insensitively on every operating system, reporting when the casing

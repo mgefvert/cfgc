@@ -7,14 +7,14 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
-    <!-- Development only: run the cfgc tool built from this repository instead of the copy bundled in the Cfgc.Build
+    <!-- Development only: run the cfgc tool built from this repository instead of the copy bundled in the Gefvert.Cfgc.Build
          package, which NuGet caches by version. Remove this property to test the packaged tool. -->
     <PropertyGroup>
         <CfgcToolPath>$(MSBuildThisFileDirectory)..\..\..\src\Cfgc.Tool\bin\$(Configuration)\$(TargetFramework)\Cfgc.Tool.dll</CfgcToolPath>
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="Cfgc.Build" Version="0.1.0" PrivateAssets="all" />
+      <PackageReference Include="Gefvert.Cfgc.Build" Version="0.1.0" PrivateAssets="all" />
       <ProjectReference Include="..\..\..\src\Cfgc\Cfgc.csproj" />
       <!-- Build order only: makes sure the tool named by CfgcToolPath is up to date. -->
       <ProjectReference Include="..\..\..\src\Cfgc.Tool\Cfgc.Tool.csproj" ReferenceOutputAssembly="false" />

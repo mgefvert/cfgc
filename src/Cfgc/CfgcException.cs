@@ -1,6 +1,6 @@
-using Cfgc.Diagnostics;
+using Gefvert.Cfgc.Diagnostics;
 
-namespace Cfgc;
+namespace Gefvert.Cfgc;
 
 /// <summary>Thrown when configuration cannot be loaded, compiled or evaluated.</summary>
 public sealed class CfgcException : Exception

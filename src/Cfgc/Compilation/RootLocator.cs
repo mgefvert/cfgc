@@ -1,4 +1,4 @@
-namespace Cfgc.Compilation;
+namespace Gefvert.Cfgc.Compilation;
 
 /// <summary>
 /// Finds the root directory used by <c>$/</c> include paths: the nearest parent containing a file named

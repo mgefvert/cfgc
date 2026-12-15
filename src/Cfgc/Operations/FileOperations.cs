@@ -1,7 +1,7 @@
 using System.Text;
-using Cfgc.Diagnostics;
+using Gefvert.Cfgc.Diagnostics;
 
-namespace Cfgc.Operations;
+namespace Gefvert.Cfgc.Operations;
 
 /// <summary>File discovery and safe writing.</summary>
 internal static class FileOperations

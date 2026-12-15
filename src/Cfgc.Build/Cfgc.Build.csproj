@@ -1,13 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Cfgc.Build is an MSBuild-only package. It contains:
-      build/Cfgc.Build.props, build/Cfgc.Build.targets   - the build integration
+    Gefvert.Cfgc.Build is an MSBuild-only package. It contains:
+      build/Gefvert.Cfgc.Build.props, build/Gefvert.Cfgc.Build.targets - the build integration
       tools/                                             - the framework-dependent cfgc tool, run with 'dotnet'
   -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
-    <PackageId>Cfgc.Build</PackageId>
+    <PackageId>Gefvert.Cfgc.Build</PackageId>
     <Description>Compiles cfgc .def.yaml/.def.json files on build, and copies the compiled .config.yaml/.config.json files to the output. No global tool install required.</Description>
     <PackageTags>$(PackageTags);msbuild</PackageTags>
 

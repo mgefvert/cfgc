@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 
-namespace Cfgc;
+namespace Gefvert.Cfgc;
 
 /// <summary>
 /// Access to a compiled cfgc configuration: the current environment, and expanded values.

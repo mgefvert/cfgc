@@ -1,4 +1,4 @@
-namespace Cfgc.Diagnostics;
+namespace Gefvert.Cfgc.Diagnostics;
 
 /// <summary>All diagnostic codes reported by cfgc.</summary>
 internal static class DiagnosticCodes

@@ -1,12 +1,12 @@
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.RegularExpressions;
-using Cfgc.Model;
-using Cfgc.Parsing;
+using Gefvert.Cfgc.Model;
+using Gefvert.Cfgc.Parsing;
 using YamlDotNet.Core;
 using YamlDotNet.Core.Events;
 
-namespace Cfgc.Writers;
+namespace Gefvert.Cfgc.Writers;
 
 /// <summary>
 /// Writes a <see cref="ConfigDocument"/> as YAML or JSON. Output is deterministic and always uses <c>\n</c>

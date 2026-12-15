@@ -1,6 +1,6 @@
-using Cfgc.Diagnostics;
+using Gefvert.Cfgc.Diagnostics;
 
-namespace Cfgc.Model;
+namespace Gefvert.Cfgc.Model;
 
 /// <summary>An include directive in a definition file.</summary>
 internal sealed record IncludeReference(string Path, SourceLocation? Location);

@@ -1,8 +1,8 @@
 using System.Text;
-using Cfgc.Parsing;
-using Cfgc.Writers;
+using Gefvert.Cfgc.Parsing;
+using Gefvert.Cfgc.Writers;
 
-namespace Cfgc.Tests;
+namespace Gefvert.Cfgc.Tests;
 
 [TestClass]
 public sealed class WriterTests

@@ -1,4 +1,4 @@
-﻿using Cfgc;
+﻿using Gefvert.Cfgc;
 
 CompiledConfig.Bootstrap("WebLogin", ["AspNetCore", "DotNet"]);
 
