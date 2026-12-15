@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "nuget-trusted-publishing": {
+      "commit": "1f140e794226d096eef7096b87bb28b4269da9a1",
+      "computedHash": "fd769bb3bf008153f1b37ae119e0c8df8db158f666b1655216c9f2af8c7604ed",
+      "skillPath": "plugins/dotnet-advanced/skills/nuget-trusted-publishing/SKILL.md",
+      "source": "dotnet/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
